@@ -1,56 +1,83 @@
-# Welcome to your Expo app 👋
+# Little Beaver Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A hands-free baby tracker for busy, tired parents. Log feedings, diaper changes, and measurements by voice ("Emma just had about three ounces of formula") or by hand, keep separate records for each baby, and review the history later — for example at a doctor's visit.
 
-## Get started
+Built for **CS 467 (Capstone), Oregon State University, Fall 2026**.
 
-1. Install dependencies
+## Team
 
-   ```bash
-   npm install
-   ```
+| Name | Area |
+|---|---|
+| Kenneth Sieu | Voice: speech recognition, command parsing, voice screen, hands-free activation |
+| Marcos Fabian Cardenas | Core logic: project setup, event types, validation, event service |
+| Eitan Gor | Data storage: SQLite schema, persistence, history queries, photos |
+| Natasha Ingrid Ritter | UI/UX: screens, navigation, baby profiles, manual entry, edit/delete |
 
-2. Start the app
+## Features
 
-   ```bash
-   npx expo start
-   ```
+- **Voice logging** — speak a command; the app saves it and confirms out loud
+- **Follow-up questions** — if something's missing ("Which baby is this for?"), the app asks and listens for the answer
+- **Feedings** — breast, bottle, or formula, with optional amount (oz or mL) and "about"/approximate amounts
+- **Diapers** — pee, poop, or both
+- **Measurements** — weight, length, head circumference (stored in metric)
+- **Multiple babies** — every event is linked to a baby profile
+- **Manual entry, edit, and delete** for any event
+- **Works offline** — data is stored locally on the device
 
-In the output, you'll find options to open the app in a
+## Tech stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- React Native + Expo (development builds, Expo Router)
+- TypeScript
+- SQLite (`expo-sqlite`) for local storage
+- `expo-speech-recognition` (speech → text) and `expo-speech` (text → speech)
+- `react-native-toast-message` for confirmations
+- Jest (`jest-expo`) for tests, GitHub Actions for CI
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Getting started
 
-## Get a fresh project
+### Requirements
 
-When you're ready, run:
+- Node.js and npm
+- **iOS:** a Mac with Xcode and CocoaPods (`brew install cocoapods`)
+- **Android:** Android Studio, with `ANDROID_HOME` set and an emulator using a **Google Play** system image
+- A **physical iPhone** is recommended for anything voice-related — simulator and emulator microphones are unreliable
+
+### Install
 
 ```bash
-npm run reset-project
+git clone https://github.com/Socramf97/little-beaver-tracker.git
+cd little-beaver-tracker
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Run
 
-### Other setup steps
+This app uses native modules (speech recognition, text-to-speech), so it **does not run in Expo Go** — use a development build:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npx expo run:ios --device     # iPhone (choose your device)
+npx expo run:ios              # iOS Simulator
+npx expo run:android          # Android emulator or device
+```
 
-## Learn more
+After the first build, day-to-day you only need:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+and open the installed app.
 
-## Join the community
+**Rebuild** (`npx expo run:ios --device` / `run:android`) whenever something native changes: a new library with native code, plugins or permissions in `app.json`, or an Expo SDK upgrade. If you changed `app.json`, run `npx expo prebuild --clean` first. Changes to TypeScript only don't need a rebuild.
 
-Join our community of developers creating universal apps.
+> iPhone setup (first time): turn on **Developer Mode** (Settings → Privacy & Security) and trust your developer profile (Settings → General → VPN & Device Management). With a free Apple ID, installed builds expire after 7 days — just rebuild.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Test
+
+```bash
+npx jest                      # everything
+```
+
+## Privacy
+
+Speech is processed on the device where supported, and no audio is stored. All baby and event data stays in the local SQLite database. Use fictional data during development and testing.
